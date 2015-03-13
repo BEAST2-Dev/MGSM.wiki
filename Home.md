@@ -21,8 +21,16 @@ Select the Relaxed Gamma Site Model for models where the shape parameter is draw
 
 You can now select whether you want to estimate the proportion invariant, the relative substitution rate (if you have multiple partitions on the same tree) and the number of gamma categories. If you have a significant number of constant sites, it makes sense to estimate the proportion invariant. Failing to do so causes the slowest gamma category to cover the invariant sites, and results in a highly distorted gamma shape to accommodate these constant sites.
 
-## Interpreting results
+## Analysis strategy
 
-Compare to no gamma
-Compare to single gamma site
-Compare marginal likelihoods
+First, you want to run your analysis with the gamma site model. Higher shape parameters estimates mean lower rate variation. Shape parameters over 16 indicate there is virtually no rate variation at all. If the estimate of the shape parameter is high (> 5 or so) it probably does not make sense to investigate more sophisticated site models. If the shape parameter is very low (<0.1) either you need to use invariant sites, or increase the number of rate categories.
+
+Once you have run a single gamma site model analysis, you can run a relaxed gamma site model analysis. The first thing to compare after convergence is the marginal likelihoods of the relaxed and single gamma site models. If the mean is higher for the relaxed site model and the 95% HPDs of the marginal likelihoods do not overlap in Tracer, the relaxed gamma site model fits better. If the distributions overlaps, you need a stricter test. Using the AICM for model comparison (menu Analysis/Model Comparison in Tracer) is desirable over the harmonic mean (HME). Path sampling (see model-selection package in BEAST) is even better.
+
+## More info
+
+If you have questions, please use the BEAST users mailing list ([in google groups](https://groups.google.com/forum/#!forum/beast-users)).
+
+A more detailed description of the method can be found in Remco Bouckaert and Peter Lockhart. "Heterotachy and multi gamma site models", BioArxiv, 2015.
+
+

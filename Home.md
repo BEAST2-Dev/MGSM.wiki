@@ -29,7 +29,7 @@ Once you have run a single gamma site model analysis, you can run a relaxed gamm
 
 ## More info
 
-If you have questions, please use the BEAST users mailing list ([in google groups](https://groups.google.com/forum/#!forum/beast-users)).
+If you have questions, please use the BEAST users mailing list ([in google groups](https://groups.google.com/forum/#!forum/beast-users) or [mark mail](http://markmail.org/search/?q=beast#query:beast%20list%3Acom.googlegroups.beast-users+page:1+state:facets)).
 
 A more detailed description of the method can be found in Remco Bouckaert and Peter Lockhart. "Heterotachy and multi gamma site models", BioArxiv, 2015.
 

@@ -27,6 +27,12 @@ First, you want to run your analysis with the gamma site model. Higher shape par
 
 Once you have run a single gamma site model analysis, you can run a relaxed gamma site model analysis. The first thing to compare after convergence is the marginal likelihoods of the relaxed and single gamma site models. If the mean is higher for the relaxed site model and the 95% HPDs of the marginal likelihoods do not overlap in Tracer, the relaxed gamma site model fits better. If the distributions overlaps, you need a stricter test. Using the AICM for model comparison (menu Analysis/Model Comparison in Tracer) is desirable over the harmonic mean (HME). Path sampling (see model-selection package in BEAST) is even better.
 
+## Low ESS in shape parameters
+
+The MGSM model reports gamma shapes for each branch in the tree, but these branches can move around during the MCMC: only the branches for the leaves can be guaranteed to be linked to the same gamma shape and are numbered 0 to n-1 for a tree with n taxa (the root is also fixed at 2n-2, but that shape is not used in the inference).
+
+So, what you should see in a tracelog that is properly mixed is good ESSs for (most of) the first n shape parameters (for a partition). The ESSs for the following n-2 shape parameters are meaningless because they cannot be guaranteed to be associated with the same clade, and are therefore a mixture of distributions. Low ESSs in these shape parameters is no reason for concern.
+
 ## More info
 
 If you have questions, please use the BEAST users mailing list ([in google groups](https://groups.google.com/forum/#!forum/beast-users) or [mark mail](http://markmail.org/search/?q=beast#query:beast%20list%3Acom.googlegroups.beast-users+page:1+state:facets)).
